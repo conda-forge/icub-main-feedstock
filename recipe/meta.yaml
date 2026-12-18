@@ -9,7 +9,7 @@ source:
     sha256: 84f39c2fe3fac36fcabba22b0e9dd40f4bf9a6cc98eefc2657bc3da1d855fc00
 
 build:
-  number: 0
+  number: 1
   skip: true  # [osx]
 
 outputs:
@@ -34,7 +34,8 @@ outputs:
       host:
         - ycm-cmake-modules
         - ace
-        - libopencv >4.1.0,<5.0.0
+        # Allow the solver to match the OpenCV ABI used by libyarp.
+        - libopencv >4.1.0,<6
         # icub-main links to gslcblas library that is symbolic link to cblas
         # we need to explicit list the cblas dependency so that the generic
         # netlib cblas that has cblas.so as SONAME actually gets installed,
